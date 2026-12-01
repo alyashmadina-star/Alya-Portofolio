@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alya | My Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #e6b800;
+  --dark: #292719;
+  --text: #77715f;
+  --bg: #ffffff;
+  --soft: #fffdf4;
+  --card: #ffffff;
+  --border: #f0e6bd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  transition: .3s;
+}
+
+body.dark {
+  --bg: #171a20;
+  --dark: #fff9e8;
+  --text: #c8c2ae;
+  --soft: #222630;
+  --card: #292e39;
+  --border: #45402f;
+  --blue: #f0c83e;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+header {
+  height: 85px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.nav {
+  display: flex;
+  gap: 23px;
+  align-items: center;
+}
+
+.nav a {
+  font-size: 13px;
+  font-weight: 500;
+  transition: .3s;
+}
+
+.nav a:hover {
+  color: var(--blue);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.theme-btn, .menu-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--dark);
+}
+
+.menu-btn {
+  display: none;
+}
+
+.lang-btn {
+  background: #fff5c9;
+  color: #8a6b00;
+  border: 1px solid #e6c84f;
+  border-radius: 12px;
+  padding: 9px 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.lang-btn:hover {
+  background: #e6b800;
+  color: white;
+  transform: translateY(-3px);
+}
+
+section {
+  padding: 95px 10%;
+}
+
+.hero {
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 45px;
+  background: linear-gradient(135deg, var(--bg), var(--soft));
+}
+
+.hero-content {
+  flex: 1;
+  text-align: center;
+}
+
+.hero-small {
+  color: var(--blue);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(45px, 7vw, 75px);
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 25px 0;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 35px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 16px 28px;
+  border-radius: 15px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  margin: 7px;
+  transition: .3s;
+  box-shadow: 0 8px 20px #e6b80030;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+.btn-light {
+  background: var(--soft);
+  color: var(--dark);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.hero-photo {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-photo img {
+  width: 330px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 180px 180px 35px 35px;
+  border: 6px solid var(--blue);
+  background: var(--soft);
+}
+
+.subtitle {
+  color: var(--blue);
+  font-weight: 700;
+  letter-spacing: 3px;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: 43px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.line {
+  width: 140px;
+  height: 8px;
+  background: var(--blue);
+  border-radius: 20px;
+  margin-bottom: 45px;
+}
+
+.about, .projects, .certificates, .skills {
+  background: var(--soft);
+}
+
+.about-text {
+  color: var(--text);
+  font-size: 16px;
+  line-height: 2;
+  max-width: 900px;
+  margin-bottom: 35px;
+  white-space: pre-line;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow: 0 10px 25px #00000009;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px #e6b80025;
+}
+
+.card h3 {
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+.card p {
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.education {
+  margin-top: 35px;
+}
+
+.education-item {
+  margin: 20px 0;
+}
+
+.education-item strong {
+  display: block;
+  font-size: 17px;
+}
+
+.education-item span {
+  color: var(--text);
+  font-size: 14px;
+}
+
+.timeline {
+  border-left: 3px solid var(--blue);
+  padding-left: 30px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -40px;
+  top: 5px;
+  width: 17px;
+  height: 17px;
+  background: var(--blue);
+  border-radius: 50%;
+}
+
+.timeline-item h3 {
+  margin-bottom: 8px;
+}
+
+.timeline-item p {
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.search-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 35px;
+}
+
+.search-box input,
+.search-box select {
+  flex: 1;
+  min-width: 200px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--card);
+  color: var(--dark);
+  font-size: 15px;
+}
+
+.project-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.project-img {
+  height: 210px;
+  background: linear-gradient(135deg, #e6b800, #fff0a6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+}
+
+.project-info {
+  padding: 25px;
+}
+
+.project-info h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.project-info p {
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags span {
+  background: #e6b80020;
+  color: #987500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+body.dark .tags span {
+  color: #f4d66d;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+.skill-card {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 20px #00000008;
+}
+
+.skill-top {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.skill-top span:last-child {
+  color: var(--blue);
+}
+
+.progress {
+  height: 12px;
+  background: var(--soft);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 20px;
+}
+
+.level {
+  color: #98a3b2;
+  font-size: 12px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.certificate-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.certificate-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2
+  height: auto;
+  object-fit: contain;
+  background: var(--soft);
+  display: block;
+}
+
+.certificate-info {
+  padding: 25px;
+}
+
+.certificate-info p {
+  margin-top: 10px;
+}
+
+.contact {
+  text-align: center;
+}
+
+.contact-intro {
+  color: var(--text);
+  line-height: 2;
+  max-width: 650px;
+  margin: 0 auto 60px;
+}
+
+.contact-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  text-align: left;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 25px;
+  border-radius: 22px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  transition: .3s;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+}
+
+.contact-icon {
+  background: #e6b80025;
+  color: #b28b00;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+  border-radius: 15px;
+}
+
+.contact-card small {
+  color: #9ba6b4;
+  font-weight: 600;
+}
+
+.contact-card strong {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  background: var(--soft);
+  color: var(--text);
+  line-height: 2;
+}
+
+.back-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 55px;
+  height: 55px;
+  border: none;
+  background: #d6a900;
+  color: white;
+  font-size: 27px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 8px 20px #e6b80040;
+  display: none;
+  z-index: 999;
+}
+
+@media(max-width: 1050px) {
+  .nav {
+    gap: 12px;
+  }
+  .nav a {
+    font-size: 11px;
+  }
+}
+
+@media(max-width: 850px) {
+  .nav {
+    display: none;
+    position: absolute;
+    top: 85px;
+    left: 0;
+    width: 100%;
+    background: var(--bg);
+    padding: 25px;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav.active {
+    display: flex;
+  }
+
+  .nav a {
+    font-size: 14px;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .hero {
+    flex-direction: column;
+    padding-top: 75px;
+    text-align: center;
+  }
+
+  .hero-photo img {
+    width: 260px;
+    height: 320px;
+  }
+
+  section {
+    padding: 75px 7%;
+  }
+
+  .section-title {
+    font-size: 35px;
+  }
+}
+
+@media(max-width: 480px) {
+  header {
+    padding: 0 5%;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .lang-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .theme-btn, .menu-btn {
+    font-size: 21px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#home" class="logo">al<span>Nao.</span></a>
+
+  <nav class="nav" id="nav">
+    <a href="#home" data-i18n="navHome">Home</a>
+    <a href="#about" data-i18n="navAbout">Tentang</a>
+    <a href="#journey" data-i18n="navJourney">Journey</a>
+    <a href="#projects" data-i18n="navProjects">Projek</a>
+    <a href="#skills" data-i18n="navSkills">Skill</a>
+    <a href="#certificates" data-i18n="navCertificates">Sertifikat</a>
+    <a href="#contact" data-i18n="navContact">Contact</a>
+  </nav>
+
+  <div class="header-actions">
+    <button class="lang-btn" onclick="toggleLanguage()">🇮🇩 ID</button>
+    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle dark mode">☾</button>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="hero-small" data-i18n="hello">Hello! Saya</div>
+
+    <h1>
+      Alya<br>
+      <span>Shafa Madina</span>
+    </h1>
+
+    <p data-i18n="heroDesc">
+      UI/UX Designer & Database Developer Student.
+      Merancang aplikasi mudah dipakai, dan membangun database yang rapi di belakangnya.
+    </p>
+
+    <a href="#contact" class="btn" data-i18n="contactMe">Kontak Saya</a>
+
+    <br><br>
+
+    <a href="#projects" data-i18n="viewProjects"><b>Lihat Projek →</b></a>
+
+  </div>
+
+  <div class="hero-photo">
+    <img src="foto-alya.jpeg" alt="Foto Alya">
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+  <div class="subtitle" data-i18n="aboutSubtitle">Get to know me</div>
+
+  <h2 class="section-title" data-i18n="aboutTitle">Tentang Saya</h2>
+
+  <div class="line"></div>
+
+  <p class="about-text" data-i18n="bioDesc">
+Halo, saya Alya Shafa Madina, sering dikenal dengan Alya. Saya adalah siswi jurusan Pengembangan Perangkat Lunak & Gim.
+Saya memiliki ketertarikan pada UI/UX Designer sekaligus Database Developer. Saya tidak hanya membuat tampilan yang enak dilihat, tetap juga memastikan data di baliknya tersimpan dengan aman, cepat dan tidak berantakan.
+Bagi saya, desain yang bagus harus didukung databse yang rapi. Tampilan yang cantik tidak ada gunanya kalau datanya hilang atau lambat dicari.
+  </p>
+
+<!-- PROFILE -->
+<section>
+
+  <div class="card" style="text-align:center;padding:45px 20px">
+  <img src="foto-alya2.jpeg" alt="Foto Alya" style="width:150px; height:150px; border-radius:50%; object-fit:cover; border:4px solid var(--blue);">
+    <h2 style="font-size:35px;margin:15px">
+      Alya Shafa Madina
+    </h2>
+
+    <h3 style="color:var(--blue)" data-i18n="profileRole">
+      UI/UX Designer & Database Developer
+    </h3>
+
+    <br>
+
+    <div class="tags" style="justify-content:center">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JAVASCRIPT</span>
+      <span>SCRATCH</span>
+      <span>Perancangan Data</span>
+    </div>
+
+  </div>
+</section>
+  <div class="card education">
+
+    <h3 data-i18n="educationTitle">🎓 Pendidikan</h3>
+
+    <div class="education-item">
+      <strong data-i18n="elementary">SD Negeri Semangat Dalam 1</strong>
+      <span>2017 – 2023</span>
+    </div>
+
+    <div class="education-item">
+      <strong data-i18n="junior">SMP Negeri 2 Alalak</strong>
+      <span>2023 – 2026</span>
+    </div>
+
+    <div class="education-item">
+      <strong>SMK Negeri 2 Banjarmasin</strong>
+      <span data-i18n="major">Pengembangan Perangkat Lunak dan Gim (PPLG)</span>
+      <br>
+      <span>2026 – Sekarang</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+
+  <div class="subtitle" data-i18n="journeySubtitle">My Journey</div>
+
+  <h2 class="section-title" data-i18n="journeyTitle">Perjalanan Saya</h2>
+
+  <div class="line"></div>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <h3 data-i18n="journey1">Awal Mengenal Teknologi</h3>
+      <p data-i18n="journey12Desc">Dari rasa penasaran, saya tertarik dengan dunia teknologi dan design sebuah tampilan aplikasi/web.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3 data-i18n="journey2">Belajar PPLG</h3>
+      <p data-i18n="journey2Desc">Mulai mempelajari cara membuat tampilan yang nyaman dipakai (UI/UX), dan cara merancang database, HTML, CSS, JavaScript, dan dasar pemrograman.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3 data-i18n="journey3">Mengembangkan Game</h3>
+      <p data-i18n="journey3Desc">Membuat game edukasi Hungry Shark menggunakan Scratch.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3 data-i18n="journey4">Membuat Website</h3>
+      <p data-i18n="journey4Desc">Mengembangkan website agensi game dan website list harga.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+
+  <div class="subtitle" data-i18n="worksSubtitle">My Works</div>
+
+  <h2 class="section-title" data-i18n="projectsTitle">Projek Saya</h2>
+    <div class="line"></div>
+  <p class="about-text" data-i18n="projectsDesc">
+    Temukan berbagai projek yang telah saya buat selama proses belajar dan mengembangkan kemampuan.
+  </p>
+
+  <div class="grid" id="projectList">
+
+    <div class="card project-card" data-category="game">
+
+      <div class="project-img">🦈</div>
+
+      <div class="project-info">
+
+        <h3>Hungry Shark!</h3>
+
+        <p data-i18n="project1Desc">
+          Game edukasi interaktif untuk anak-anak PAUD dengan konsep ikan dan hiu.
+        </p>
+
+        <div class="tags">
+          <span>Scratch</span>
+          <span>Game</span>
+          <span>Education</span>
+        </div>
+
+        <a href="https://scratch.mit.edu/projects/1383304064"class="project-link" target="_blank">Lihat Projek →</a>
+
+      </div>
+    </div>
+
+    <div class="card project-card" data-category="web">
+
+      <div class="project-img">🎮</div>
+
+      <div class="project-info">
+
+        <h3 data-i18n="project2">Website Agensi Game</h3>
+
+        <p data-i18n="project2Desc">
+          Website agensi game dengan tampilan menarik dan informasi layanan digital.
+        </p>
+
+        <div class="tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+
+        <a href="file:///D:/Alya/website-agensi/.vscode/web.agensi.game.html" class="project-link" target="_blank">Lihat Projek →</a>
+
+      </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+
+  <div class="subtitle" data-i18n="skillsSubtitle">My Abilities</div>
+
+  <h2 class="section-title" data-i18n="skillsTitle">Skill Saya</h2>
+
+  <div class="line"></div>
+
+  <h2 style="margin-bottom:30px" data-i18n="hardSkills">〈/〉 Hard Skills</h2>
+
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-top"><span>HTML</span><span>70%</span></div>
+      <div class="progress"><div style="width:80%"></div></div>
+      <div class="level" data-i18n="learning">TERUS BELAJAR</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-top"><span>CSS</span><span>75%</span></div>
+      <div class="progress"><div style="width:75%"></div></div>
+      <div class="level" data-i18n="learning">TERUS BELAJAR</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-top"><span>JavaScript</span><span>60%</span></div>
+      <div class="progress"><div style="width:50%"></div></div>
+      <div class="level" data-i18n="beginner">PEMULA</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-top"><span>Scratch</span><span>75%</span></div>
+      <div class="progress"><div style="width:75%"></div></div>
+      <div class="level" data-i18n="learning">TERUS BELAJAR</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-top"><span>UI/UX Design</span><span>85%</span></div>
+      <div class="progress"><div style="width:65%"></div></div>
+      <div class="level" data-i18n="learning">TERUS BELAJAR</div>
+    </div>
+
+  </div>
+
+  <h2 style="margin:50px 0 25px" data-i18n="softSkills">✦ Soft Skills</h2>
+
+  <div class="tags">
+    <span data-i18n="soft1">Disiplin</span>
+    <span data-i18n="soft2">Kerja Sama</span>
+    <span data-i18n="soft3">Kreativitas</span>
+    <span data-i18n="soft4">Komunikasi</span>
+    <span data-i18n="soft5">Tanggung Jawab</span>
+    <span data-i18n="soft6">Problem Solving</span>
+  </div>
+
+</section>
+
+<!-- CERTIFICATES -->
+<section class="certificates" id="certificates">
+
+  <div class="subtitle" data-i18n="certificateSubtitle">My Achievements</div>
+
+  <h2 class="section-title" data-i18n="certificateTitle">Sertifikat </h2>
+
+  <div class="line"></div>
+
+  <p class="about-text" data-i18n="certificateDesc">
+    Dokumentasi sertifikat, pelatihan, dan pencapaian selama perjalanan belajar dan mengembangkan kemampuan.
+  </p>
+
+  <div class="grid">
+
+    <div class="card certificate-card">
+
+      <img src="sertifikat1.jpeg" alt="Sertifikat 1">
+
+      <div class="certificate-info">
+        <h3 data-i18n="certificate1">Sertifikat Pelatihan</h3>
+        <p data-i18n="certificate1Desc">Dokumentasi pencapaian dan pengalaman Literasi Komputer & Internet.</p>
+      </div>
+
+    </div>
+
+    <div class="card certificate-card">
+
+      <img src="sertifikat2.jpeg" alt="Sertifikat 2">
+
+      <div class="certificate-info">
+        <h3 data-i18n="certificate2">Sertifikat Prestasi</h3>
+        <p data-i18n="certificate2Desc">Dokumentasi pengembangan kemampuan Juara 1 Pertolongan Pertama.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+  <div class="subtitle" data-i18n="contactSubtitle">Get In Touch</div>
+
+  <h2 class="section-title" data-i18n="contactTitle">Hubungi Saya</h2>
+
+  <div class="line" style="margin:0 auto 35px"></div>
+
+  <h2 style="text-align:left;margin-bottom:25px" data-i18n="connectTitle">Mari Terhubung!</h2>
+
+  <p class="about-text" style="text-align:left" data-i18n="connectDesc">
+    Saya terbuka untuk berdiskusi, bertukar ide, dan mengembangkan pengalaman di bidang teknologi dan desain.
+  </p>
+
+  <div class="contact-list">
+
+    <a href="mailto:alyashmadina@gmail.com" class="contact-card">
+
+      <div class="contact-icon">✉</div>
+
+      <div>
+        <small>EMAIL</small>
+        <strong>alyashmadina@gmail.com</strong>
+      </div>
+
+    </a>
+
+    <a href="https://instagram.com/ayaaetr?hvrq=MmlvMnJibWhxMjZu" class="contact-card" target="_blank" rel="noopener">
+
+      <div class="contact-icon">🎫</div>
+
+      <div>
+        <small>INSTAGRAM</small>
+        <strong>@ayaaetr</strong>
+      </div>
+
+    </a>
+
+    <div class="contact-card">
+
+      <div class="contact-icon">📍</div>
+
+      <div>
+        <small data-i18n="locationLabel">LOKASI</small>
+        <strong>Banjarmasin, Kalimantan Selatan</strong>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p data-i18n="footerText">© 2026 Alya Shafa Madina.</p>
+  <p data-i18n="footerDesign">Made with ☀️ and creativity</p>
+</footer>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+
+// ============================
+// LANGUAGE SYSTEM
+// ============================
+
+let currentLanguage = "id";
+
+const translations = {
+
+en: {
+  navHome: "Home",
+  navAbout: "About",
+  navJourney: "Journey",
+  navProjects: "Projects",
+  navSkills: "Skills",
+  navCertificates: "Certificates",
+  navContact: "Contact",
+
+  hello: "Hello! I'm",
+  heroDesc: "UI/UX Designer & Front-end Developer Student. Creating creative, attractive, and user-friendly digital experiences.",
+  contactMe: "Contact Me",
+  viewCV: "📄 View CV",
+  viewProjects: "View Projects →",
+
+  aboutSubtitle: "Get to know me",
+  aboutTitle: "About Me",
+  bioTitle: "📄 Biography",
+  bioDesc: "Hello, I'm Alya. I am a student majoring in Software and Game Development (PPLG), with an interest in technology, design, and programming.\n\nI enjoy trying new things, developing creative ideas, and learning how applications can provide an attractive and user-friendly experience.\n\nFor me, good design and clean code are important parts of creating digital work.",
+
+  educationTitle: "🎓 Education",
+  elementary: "Elementary School",
+  junior: "Junior High School",
+  major: "Software and Game Development (PPLG)",
+
+  profileRole: "UI/UX Designer & Front-end Developer",
+
+  journeySubtitle: "My Journey",
+  journeyTitle: "My Journey",
+  journey1: "First Discovering Technology",
+  journey1Desc: "Started becoming interested in computers and technology.",
+  journey2: "Learning PPLG",
+  journey2Desc: "Started learning HTML, CSS, JavaScript, and programming basics.",
+  journey3: "Developing Games",
+  journey3Desc: "Creating an educational Hungry Shark game using Scratch.",
+  journey4: "Creating Websites",
+  journey4Desc: "Developing a game agency website and a price list website.",
+
+  worksSubtitle: "My Works",
+  projectsTitle: "My Projects",
+  projectsDesc: "Explore various projects I have created while learning and developing my skills.",
+  allCategories: "All Categories",
+  gameCategory: "Game Development",
+  webCategory: "Web Development",
+
+  project1Desc: "An interactive educational game for preschool children featuring fish and sharks.",
+  project2: "Game Agency Website",
+  project2Desc: "A game agency website with an attractive design and digital service information.",
+  project3: "Price List Website",
+  project3Desc: "A simple website for displaying price lists with a clean design.",
+  projectLink: "View Project →",
+
+  skillsSubtitle: "My Abilities",
+  skillsTitle: "My Skills",
+  hardSkills: "〈/〉 Hard Skills",
+  learning: "CONTINUOUS LEARNING",
+  beginner: "BEGINNER",
+  softSkills: "✦ Soft Skills",
+  soft1: "Discipline",
+  soft2: "Teamwork",
+  soft3: "Creativity",
+  soft4: "Communication",
+  soft5: "Responsibility",
+  soft6: "Attention to Detail",
+
+  certificateSubtitle: "My Achievements",
+  certificateTitle: "Certificates",
+  certificateDesc: "Documentation of certificates, training, and achievements throughout my learning journey.",
+  certificate1: "Training Certificate",
+  certificate1Desc: "Documentation of achievements and learning experiences.",
+  certificate2: "Competency Certificate",
+  certificate2Desc: "Documentation of skill development.",
+
+  contactSubtitle: "Get In Touch",
+  contactTitle: "Contact Me",
+  contactDesc: "Have a question, idea, or want to collaborate? Feel free to contact me through the information below.",
+  connectTitle: "Let's Connect!",
+  connectDesc: "I am open to discussions, exchanging ideas, and developing my experience in technology and design.",
+  locationLabel: "LOCATION",
+
+  footerText: "© 2026 Alya Shafa Madina. All Rights Reserved.",
+  footerDesign: "Designed with 💛"
+}
+
+};
+
+// ============================
+// CHANGE LANGUAGE
+// ============================
+
+function toggleLanguage() {
+
+  currentLanguage = currentLanguage === "id" ? "en" : "id";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+
+    const key = element.dataset.i18n;
+
+    if (currentLanguage === "en" && translations.en[key]) {
+      element.textContent = translations.en[key];
+    } else if (currentLanguage === "id") {
+      element.textContent = element.dataset.originalText;
+    }
+
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    if (!element.dataset.originalText) return;
+
+    if (currentLanguage === "id") {
+      element.textContent = element.dataset.originalText;
+    }
+  });
+
+  document.querySelectorAll("[data-placeholder-id]").forEach(element => {
+
+    element.placeholder =
+      currentLanguage === "en"
+      ? element.dataset.placeholderEn
+      : element.dataset.placeholderId;
+
+  });
+
+  document.querySelector(".lang-btn").textContent =
+    currentLanguage === "id" ? "🇮🇩 ID" : "🇬🇧 EN";
+
+  filterProjects();
+}
+
+// Simpan tulisan bahasa Indonesia asli
+document.querySelectorAll("[data-i18n]").forEach(element => {
+  element.dataset.originalText = element.textContent;
+});
+
+// ============================
+// THEME SYSTEM
+// ============================
+
+function toggleTheme() {
+
+  document.body.classList.toggle("dark");
+
+  const isDark = document.body.classList.contains("dark");
+
+  document.querySelector(".theme-btn").textContent =
+    isDark ? "☀" : "☾";
+
+}
+
+// ============================
+// MOBILE MENU
+// ============================
+
+function toggleMenu() {
+  document.getElementById("nav").classList.toggle("active");
+}
+
+document.querySelectorAll(".nav a").forEach(link => {
+
+  link.addEventListener("click", () => {
+    document.getElementById("nav").classList.remove("active");
+  });
+
+});
+
+// ============================
+// BACK TO TOP
+// ============================
+
+window.addEventListener("scroll", () => {
+
+  const button = document.getElementById("backTop");
+
+  button.style.display =
+    window.scrollY > 400 ? "block" : "none";
+
+});
+
+// ============================
+// PROJECT SEARCH & FILTER
+// ============================
+
+function filterProjects() {
+
+  const search = document.getElementById("search").value.toLowerCase();
+
+  const category = document.getElementById("category").value;
+
+  document.querySelectorAll(".project-card").forEach(card => {
+
+    const text = card.innerText.toLowerCase();
+
+    const type = card.dataset.category;
+
+    const matchSearch = text.includes(search);
+
+    const matchCategory =
+      category === "all" || category === type;
+
+    card.style.display =
+      matchSearch && matchCategory ? "block" : "none";
+
+  });
+
+}
+
+</script>
+
+</body>
+</html>
